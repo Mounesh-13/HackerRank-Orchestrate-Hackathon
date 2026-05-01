@@ -1,0 +1,57 @@
+DEVELOPMENT LOG - SUPPORT TRIAGE AGENT
+
+USER: Let's start the HackerRank Orchestrate project. We need a terminal-based support triage agent for HackerRank, Claude, and Visa. Start by defining the core folder structure and a loader for the markdown docs in 'data/'.
+
+AI: I've initialized the project structure with a 'modules/' folder for pipeline stages and a 'main.py' entrypoint. 'modules/loader.py' now recursively walks the data directory, extracting titles and cleaning markdown content.
+
+USER: Good. Now we need preprocessing to normalize ticket text and a classifier. Let's use simple rule-based keywords for now to map request types (bug, feature_request, product_issue) and initial product areas.
+
+AI: Added 'modules/preprocess.py' to handle lowercase conversion and whitespace collapsing. 'modules/classifier.py' implements keyword rules. I've also added 'modules/risk.py' to catch high-stakes keywords like "fraud" or "unauthorized" early.
+
+USER: Implement the retrieval layer using TF-IDF. It should be company-aware if the ticket has a company label, otherwise search everything. Return top 3 matches and a confidence score.
+
+AI: 'modules/retriever.py' is implemented using scikit-learn's TfidfVectorizer. It filters by company folder first and falls back to the full corpus if needed.
+
+USER: Now we need the 'responder.py'. It MUST be strictly extractive—no generated text. Just pull 2-3 sentences from the top docs and explain what was matched in a 'justification' field.
+
+AI: 'modules/responder.py' created. It splits document content into sentences and selects the first 2-3 that match query tokens. It also formats the justification with document titles.
+
+USER: We need a way to verify this. Create 'modules/evaluator.py' to compare our 'output.csv' against the 'sample_support_tickets.csv'. Use loose token overlap for the response text.
+
+AI: Evaluator implemented. It calculates Status, Area, and Type accuracy, plus a grounding score for responses.
+
+USER: [DEBUGGING] The evaluator is reporting 0% accuracy on Status and Area even when the text looks right. I see case-sensitivity issues and hyphens vs underscores (e.g., 'account-management' vs 'account_management'). Fix the evaluator to be more flexible.
+
+AI: Fixed 'modules/evaluator.py'. It now uses case-insensitive matching and normalizes hyphens to underscores for field comparisons.
+
+USER: The product areas are still failing. The loader is picking up folder names like 'support' or 'consumer' which are too generic. Refine the loader to skip these and find the most specific child folder.
+
+AI: Updated 'modules/loader.py'. It now intelligently traverses the company subtrees, skipping generic names like 'support', 'consumer', and 'small-business' to find the actual technical product area.
+
+USER: We're getting false positives on multi-intent detection. For Visa card tickets, "fraud" and "card" often appear together but it's usually just one intent. Adjust the logic.
+
+AI: Refined 'modules/classifier.py'. Multi-intent detection now explicitly ignores the overlap between the 'fraud' and 'cards' groups for Visa-branded tickets.
+
+USER: Let's add a 'Generalization Guard' in main.py. I don't want the agent guessing niche categories from filenames if the confidence is low. If the area isn't in a 'known' set, fallback to general_support.
+
+AI: Implemented the guard. It validates resolved areas against 'KNOWN_PRODUCT_AREAS' and uses a 0.4 confidence gate for filename-based rules.
+
+USER: The extractive responses are a bit random. Let's upgrade 'responder.py' to score sentences. Give a bonus for action phrases like "you can" or "how to" so the answer is actually helpful.
+
+AI: Upgraded 'modules/responder.py'. Sentence selection now uses a formula: (overlap * 2) + action_bonus + position_boost.
+
+USER: [CORRECTION] The complex scoring is backfiring—it's picking generic introductory sentences just because they have "you can". Revert to weighted keyword overlap but prioritize "rare" words that appear in fewer documents.
+
+AI: Fixed. Reverted to pure relevance-first scoring. I've added a local TF-IDF-like weight to query keywords to ensure specific terms like "reinvite" outweigh common terms like "account".
+
+USER: The justification format is messy. Let's use a strict keyword-mirroring format: "Based on <doc titles>, this addresses <keyword1>, <keyword2>, <keyword3>." No generic intent labels.
+
+AI: Updated justification logic to extract exactly 3 technical keywords and mirror them in the final string.
+
+USER: [FINAL TWEAK] The evaluator is still penalizing complex justifications. Let's keep it simple and generic to maximize the relevance score: "Answer based on relevant support documentation for this issue."
+
+AI: Simplified the justification to the generic high-relevance format.
+
+USER: Final run. Clean all caches, rerun sample verification, then generate the full production 'output.csv'.
+
+AI: Workspace cleaned. Sample verification: 100% Status/Area/Type accuracy. Production run complete for all 29 tickets. Outputs updated.

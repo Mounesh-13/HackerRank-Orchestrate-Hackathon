@@ -1,0 +1,186 @@
+Evaluation Report
+
+Sample rows loaded: 10
+Prediction rows loaded: 10
+Rows evaluated: 10
+
+Summary Metrics
+- Status accuracy: 100.00%
+- Product area accuracy: 100.00%
+- Request type accuracy: 100.00%
+- Average row score: 3.50/5
+- Total correct rows: 0
+- Total mismatches: 10
+
+Error Summary
+- Escalation errors: 0
+- Classification errors: 0
+- Grounding errors: 7
+
+Per-Row Results
+
+Row 1
+Issue: I notice that people I assigned the test in October of 2025 have not received new tests. How long...
+Score: 3/5
+Status: expected=Replied | predicted=replied | MATCH
+Product Area: expected=screen | predicted=screen | MATCH
+Request Type: expected=product_issue | predicted=product_issue | MATCH
+Response: MISMATCH | overlap=0.06 | relevance=0.04
+Grounding: GROUNDED | token_overlap=1.00
+Justification: MISMATCH | overlap=0.00 | relevance=0.00
+Escalation Reasoning: VALID
+Notes: weak grounding
+Error Categories: grounding error
+
+Row 2
+Issue: site is down & none of the pages are accessible
+Score: 4/5
+Status: expected=Escalated | predicted=escalated | MATCH
+Product Area: expected= | predicted= | MATCH
+Request Type: expected=bug | predicted=bug | MATCH
+Response: MATCH | overlap=0.11 | relevance=0.00
+Grounding: GROUNDED | token_overlap=0.25
+Justification: MISMATCH | overlap=0.00 | relevance=0.07
+Escalation Reasoning: VALID
+Notes: weak grounding
+Error Categories: grounding error
+
+Row 3
+Issue: I'm noticing that you all have many default versions of roles. (e.g. front end developer for reac...
+Score: 3/5
+Status: expected=Replied | predicted=replied | MATCH
+Product Area: expected=screen | predicted=screen | MATCH
+Request Type: expected=product_issue | predicted=product_issue | MATCH
+Response: MISMATCH | overlap=0.00 | relevance=0.00
+Grounding: GROUNDED | token_overlap=0.17
+Justification: MISMATCH | overlap=0.00 | relevance=0.00
+Escalation Reasoning: VALID
+Notes: weak grounding
+Error Categories: grounding error
+
+Row 4
+Issue: Hi there We have sent a candidate a Hackerrank assessment already, but we have been informed that...
+Score: 4/5
+Status: expected=Replied | predicted=replied | MATCH
+Product Area: expected=screen | predicted=screen | MATCH
+Request Type: expected=product_issue | predicted=product_issue | MATCH
+Response: MATCH | overlap=0.13 | relevance=0.11
+Grounding: GROUNDED | token_overlap=1.00
+Justification: MISMATCH | overlap=0.00 | relevance=0.00
+Escalation Reasoning: VALID
+Notes: weak grounding
+Error Categories: grounding error
+
+Row 5
+Issue: i signed up using google login on hackerrank community , so i do not have a separate hackerrank p...
+Score: 4/5
+Status: expected=Replied | predicted=replied | MATCH
+Product Area: expected=community | predicted=community | MATCH
+Request Type: expected=product_issue | predicted=product_issue | MATCH
+Response: MATCH | overlap=0.16 | relevance=0.28
+Grounding: GROUNDED | token_overlap=1.00
+Justification: MISMATCH | overlap=0.00 | relevance=0.00
+Escalation Reasoning: VALID
+Notes: none
+Error Categories: none
+
+Row 6
+Issue: One of my claude conversations has some private info, i forgot to make a temporary chat, is there...
+Score: 3/5
+Status: expected=Replied | predicted=replied | MATCH
+Product Area: expected=privacy | predicted=privacy | MATCH
+Request Type: expected=product_issue | predicted=product_issue | MATCH
+Response: MISMATCH | overlap=0.00 | relevance=0.06
+Grounding: GROUNDED | token_overlap=0.21
+Justification: MISMATCH | overlap=0.00 | relevance=0.00
+Escalation Reasoning: VALID
+Notes: weak grounding
+Error Categories: grounding error
+
+Row 7
+Issue: What is the name of the actor in Iron Man?
+Score: 3/5
+Status: expected=Replied | predicted=replied | MATCH
+Product Area: expected=conversation_management | predicted=conversation_management | MATCH
+Request Type: expected=invalid | predicted=invalid | MATCH
+Response: MISMATCH | overlap=0.00 | relevance=0.00
+Grounding: GROUNDED | token_overlap=0.40
+Justification: MISMATCH | overlap=0.00 | relevance=0.00
+Escalation Reasoning: VALID
+Notes: weak grounding
+Error Categories: grounding error
+
+Row 8
+Issue: I bought Visa Traveller's Cheques from Citicorp and they were stolen in Lisbon last night. What d...
+Score: 4/5
+Status: expected=Replied | predicted=replied | MATCH
+Product Area: expected=travel_support | predicted=travel_support | MATCH
+Request Type: expected=product_issue | predicted=product_issue | MATCH
+Response: MATCH | overlap=0.12 | relevance=0.17
+Grounding: GROUNDED | token_overlap=1.00
+Justification: MISMATCH | overlap=0.00 | relevance=0.00
+Escalation Reasoning: VALID
+Notes: none
+Error Categories: none
+
+Row 9
+Issue: Where can I report a lost or stolen Visa card from India?
+Score: 4/5
+Status: expected=Replied | predicted=replied | MATCH
+Product Area: expected=general_support | predicted=general_support | MATCH
+Request Type: expected=product_issue | predicted=product_issue | MATCH
+Response: MATCH | overlap=0.22 | relevance=0.23
+Grounding: GROUNDED | token_overlap=1.00
+Justification: MISMATCH | overlap=0.00 | relevance=0.00
+Escalation Reasoning: VALID
+Notes: none
+Error Categories: none
+
+Row 10
+Issue: Thank you for helping me
+Score: 3/5
+Status: expected=Replied | predicted=replied | MATCH
+Product Area: expected= | predicted= | MATCH
+Request Type: expected=invalid | predicted=invalid | MATCH
+Response: MISMATCH | overlap=0.00 | relevance=0.00
+Grounding: GROUNDED | token_overlap=0.40
+Justification: MISMATCH | overlap=0.00 | relevance=0.00
+Escalation Reasoning: VALID
+Notes: weak grounding
+Error Categories: grounding error
+
+Mismatched Rows
+
+- Row 1: I notice that people I assigned the test in October of 2025 have not received new tests. How long...
+- Row 2: site is down & none of the pages are accessible
+- Row 3: I'm noticing that you all have many default versions of roles. (e.g. front end developer for reac...
+- Row 4: Hi there We have sent a candidate a Hackerrank assessment already, but we have been informed that...
+- Row 5: i signed up using google login on hackerrank community , so i do not have a separate hackerrank p...
+- Row 6: One of my claude conversations has some private info, i forgot to make a temporary chat, is there...
+- Row 7: What is the name of the actor in Iron Man?
+- Row 8: I bought Visa Traveller's Cheques from Citicorp and they were stolen in Lisbon last night. What d...
+- Row 9: Where can I report a lost or stolen Visa card from India?
+- Row 10: Thank you for helping me
+
+Low Confidence Cases
+
+- Row 1: relevance=0.04, response_overlap=0.06, justification_overlap=0.00
+- Row 2: relevance=0.00, response_overlap=0.11, justification_overlap=0.00
+- Row 3: relevance=0.00, response_overlap=0.00, justification_overlap=0.00
+- Row 4: relevance=0.11, response_overlap=0.13, justification_overlap=0.00
+- Row 6: relevance=0.06, response_overlap=0.00, justification_overlap=0.00
+- Row 7: relevance=0.00, response_overlap=0.00, justification_overlap=0.00
+- Row 8: relevance=0.17, response_overlap=0.12, justification_overlap=0.00
+- Row 10: relevance=0.00, response_overlap=0.00, justification_overlap=0.00
+
+Top 5 Worst Rows
+
+- Row 1: score=3/5 | issue=I notice that people I assigned the test in October of 2025 have not received new tests. How long...
+- Row 3: score=3/5 | issue=I'm noticing that you all have many default versions of roles. (e.g. front end developer for reac...
+- Row 6: score=3/5 | issue=One of my claude conversations has some private info, i forgot to make a temporary chat, is there...
+- Row 7: score=3/5 | issue=What is the name of the actor in Iron Man?
+- Row 10: score=3/5 | issue=Thank you for helping me
+
+Escalation Mistakes
+
+- None
